@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Buscar Proveedor</title>
+
+<style>
+body{
+    font-family: Arial;
+    padding:20px;
+}
+
+input{
+    width:100%;
+    padding:10px;
+    font-size:16px;
+    margin-bottom:20px;
+}
+
+.resultado{
+    padding:10px;
+    border-bottom:1px solid #ddd;
+    cursor:pointer;
+}
+
+.resultado:hover{
+    background:#f3f3f3;
+}
+</style>
+</head>
+
+<body>
+
+<h2>Buscar Proveedor</h2>
+
+<input id="busqueda" placeholder="Escribe proveedor..." />
+
+<div id="resultados"></div>
+
+<script>
+
+const proveedores = [
+    {codigo:"1001", nombre:"BAC Panamá"},
+    {codigo:"1002", nombre:"BAC Costa Rica"},
+    {codigo:"1003", nombre:"BAC Leasing"},
+    {codigo:"2001", nombre:"Delta"},
+    {codigo:"3001", nombre:"Tova Servicios"}
+];
+
+let input = document.getElementById("busqueda");
+let contenedor = document.getElementById("resultados");
+
+input.addEventListener("keyup", function(){
+
+    let texto = input.value.toLowerCase();
+    contenedor.innerHTML = "";
+
+    let filtrados = proveedores.filter(p =>
+        p.nombre.toLowerCase().includes(texto)
+    );
+
+    filtrados.forEach(p => {
+
+        let div = document.createElement("div");
+        div.className = "resultado";
+        div.innerText = p.nombre + " (" + p.codigo + ")";
+
+        div.onclick = function(){
+
+            window.opener.postMessage(p,"*");
+            window.close();
+
+        };
+
+        contenedor.appendChild(div);
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>
